@@ -10,3 +10,12 @@ uvicorn app.main:app --reload
 here app is package, look for main inside that package. 
 
 
+Routers:
+They are the way via which we split our path operations into seperate files, basically move them from here and there.
+Every web-framework has its own way of doing and accomplishing this.
+
+routers 
+    |
+    |
+    ----> posts.py : to keep all post related routes.
+    ----> users.py : to keep all users related routes.
