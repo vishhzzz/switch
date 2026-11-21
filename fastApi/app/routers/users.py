@@ -6,13 +6,15 @@ from sqlalchemy.orm import Session
 from fastapi import FastAPI, Response, status, HTTPException, Depends, APIRouter
 from app.database import get_db
 
-router = APIRouter()
+router = APIRouter(
+    prefix="/users"
+)
 
 
 
 
 # USERS
-@router.post('/users', status_code=status.HTTP_201_CREATED, response_model=UserResponse)
+@router.post('/', status_code=status.HTTP_201_CREATED, response_model=UserResponse)
 def create_user(user: UserCreate, db: Session = Depends(get_db)):
 
     # We are storing user password in plain text which is very bad in terms of security.
@@ -28,7 +30,7 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
     db.refresh(new_user)
     return new_user
 
-@router.get('/users/{id}', response_model=UserResponse)
+@router.get('/{id}', response_model=UserResponse)
 def get_user(id: int, db: Session = Depends(get_db)):
     user = db.query(models.User).filter(models.User.id == id).first()
 

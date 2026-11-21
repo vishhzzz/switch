@@ -6,11 +6,13 @@ from app.database import get_db
 from app import models
 
 
-router = APIRouter()
+router = APIRouter(
+    prefix="/posts" #adding prefix helps in writing un-necessary code - route here multiple times, now we just have to write / wherever /posts was written.
+)
 
 
 
-@router.get("/posts", response_model=List[PostResponse]) #will cause Error - because we r expecting 1 post and it is returing list of posts. After addind List it will work.
+@router.get("/", response_model=List[PostResponse]) #will cause Error - because we r expecting 1 post and it is returing list of posts. After addind List it will work.
 def get_posts(db: Session = Depends(get_db)):
     '''
     Retrieving Posts.
@@ -24,7 +26,7 @@ def get_posts(db: Session = Depends(get_db)):
     posts = db.query(models.Post).all()
     return posts
 
-@router.post("/posts", status_code=status.HTTP_201_CREATED, response_model=PostResponse)
+@router.post("/", status_code=status.HTTP_201_CREATED, response_model=PostResponse)
 def creating_post(posts: PostCreate, db: Session = Depends(get_db)):
     '''
     Create Posts.
@@ -62,7 +64,7 @@ def creating_post(posts: PostCreate, db: Session = Depends(get_db)):
 
     return new_post
 
-@router.get("/posts/{id}", response_model=PostResponse)
+@router.get("/{id}", response_model=PostResponse)
 def get_post(id:int, response:Response, db: Session = Depends(get_db)): 
     '''
     Retrieving Individual Post
@@ -144,7 +146,7 @@ def delete_post(id:int, response:Response, db: Session = Depends(get_db)):
 # db.delete(post) ---> now we r informing session about delete.
 
 
-@router.put("/post/{id}", response_model=PostResponse)
+@router.put("/{id}", response_model=PostResponse)
 def update_post(id:int, post:PostCreate, db: Session=Depends(get_db)):
     '''
     Updating Post
