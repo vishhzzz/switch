@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from fastapi import Response, status, HTTPException, Depends, APIRouter
 from typing import List
 from app.database import get_db
-from app import models, utils
+from app import models, utils, oauth2
 
 router = APIRouter(
     # prefix= "/posts", #not needed right now
@@ -14,7 +14,6 @@ router = APIRouter(
 
 @router.post('/login')
 def login(userDetail: authLogin, db: Session=Depends(get_db)):
-    pass
     # we will first verify that person with that email exists in DB.
     user = db.query(models.User).filter(models.User.email == userDetail.email).first()
 
@@ -27,4 +26,7 @@ def login(userDetail: authLogin, db: Session=Depends(get_db)):
 
     # user verified
     # create and return token
-    return {"detail": "User Verified Successfully."}
+    # return {"detail": "User Verified Successfully."}
+
+    access_token = oauth2.create_token(data = {'user_id': user.id})
+    return {"access_token": access_token, "token_type": "bearer"}
