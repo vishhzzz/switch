@@ -8,7 +8,7 @@ import time
 from app.database import engine, SessionLocal, get_db
 from app import models
 from sqlalchemy.orm import Session
-from app.routers import posts, users
+from app.routers import posts, users, auth
 
 # NOTE: if i do something like this -- import app.database.engine
 # then it creates a variable called app in my file which points to the package
@@ -64,6 +64,7 @@ my_posts = [{'title': "title1", 'content': "content1", 'id': 1}, {'title': "titl
 
 app.include_router(posts.router)
 app.include_router(users.router)
+app.include_router(auth.router)
 
 
 @app.get("/")

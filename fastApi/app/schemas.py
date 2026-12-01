@@ -55,3 +55,9 @@ class UserResponse(BaseModel):
     email: EmailStr
     id: int
     created_at: datetime
+
+
+# Authentication
+class authLogin(BaseModel):
+    email: EmailStr
+    password: str

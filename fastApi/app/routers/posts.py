@@ -7,7 +7,8 @@ from app import models
 
 
 router = APIRouter(
-    prefix="/posts" #adding prefix helps in writing un-necessary code - route here multiple times, now we just have to write / wherever /posts was written.
+    prefix="/posts", #adding prefix helps in writing un-necessary code - route here multiple times, now we just have to write / wherever /posts was written.
+    tags=['Posts'] #used to add titles in swagger documentation.
 )
 
 

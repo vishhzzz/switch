@@ -19,3 +19,11 @@ routers
     |
     ----> posts.py : to keep all post related routes.
     ----> users.py : to keep all users related routes.
+
+
+Right now when we go to swagger UI and see all me Routes and Endpoints, its a little clumsy becoz both posts and users endpoints r at one place.
+
+For user friendliness, we can do small enhancement:
+-> We can place all posts related routes under 1 place.
+-> We can place all users related routes under 1 place.
+

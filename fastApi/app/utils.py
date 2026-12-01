@@ -5,3 +5,7 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated='auto')
 
 def hash(password:str):
     return pwd_context.hash(password)
+
+# will calculate hash and then verify it for us.
+def verify_pass(user_password:str, password:str):
+    return pwd_context.verify(user_password, password)
