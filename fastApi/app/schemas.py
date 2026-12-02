@@ -3,6 +3,8 @@ from pydantic import BaseModel, EmailStr
 
 from datetime import datetime
 
+from typing import Optional
+
 # API schema - class
 # class Post(BaseModel):
 #     title: str
@@ -61,3 +63,10 @@ class UserResponse(BaseModel):
 class authLogin(BaseModel):
     email: EmailStr
     password: str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    id: Optional[str] = None

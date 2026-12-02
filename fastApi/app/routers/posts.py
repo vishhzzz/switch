@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from fastapi import Response, status, HTTPException, Depends, APIRouter
 from typing import List
 from app.database import get_db
-from app import models
+from app import models, oauth2
 
 
 router = APIRouter(
@@ -28,7 +28,7 @@ def get_posts(db: Session = Depends(get_db)):
     return posts
 
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model=PostResponse)
-def creating_post(posts: PostCreate, db: Session = Depends(get_db)):
+def creating_post(posts: PostCreate, db: Session = Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)):
     '''
     Create Posts.
     '''
