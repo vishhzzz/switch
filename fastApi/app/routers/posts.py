@@ -59,9 +59,12 @@ def creating_post(posts: PostCreate, db: Session = Depends(get_db), current_user
     # # Python isko internally aise padhta hai 👇
     # models.Post(title='Hello', content='World', published=True)
 
-    print(current_user.email)
+    # print(current_user.email)
+    print(current_user.id)
 
-    new_post = models.Post(**posts.dict()) #this will unpack and do the same.
+    # here we have user information so simply extract user id from here only.
+    # it will set user id to the user who have logged in to db and had generated token.
+    new_post = models.Post(user_id=current_user.id, **posts.dict()) #this will unpack and do the same.
     db.add(new_post) # add this entry to DB
     db.commit() # commit into DB
     db.refresh(new_post) #get back the created post, store it into new_post.

@@ -30,6 +30,7 @@ class PostBase(BaseModel):
     # rating: Optional[int] = None
 
 class PostCreate(PostBase):
+    # user_id: int. -- we could have passed it here then creating post error would have been resolved. otherwise we already have user info in every route we can extract from there.
     pass
 # it simply means that we are inheriting everything from PostBase and have nothing of its own.
 
@@ -38,6 +39,8 @@ class PostCreate(PostBase):
 # Pydantic Schema model ---> for tackling/controling Response
 class PostResponse(PostBase):
     id: int
+    created_at: datetime
+    user_id: int
 
     # after defining a response schema, we can simply add one param inside route called response model.
 
