@@ -4,7 +4,7 @@ from fastapi import Response, status, HTTPException, Depends, APIRouter
 from fastapi.security.oauth2 import OAuth2PasswordRequestForm
 from typing import List
 from app.database import get_db
-from app import models, utils, oauth2
+from app import models, utils, oauth2, schemas
 
 router = APIRouter(
     # prefix= "/posts", #not needed right now
@@ -34,7 +34,7 @@ router = APIRouter(
     # **********************************************************
     # Instead of passing it in body, we r going to use a built in utility in FastAPI, 
     # fastapi.security.oauth2 -> OAuth2PasswordRequestForm
-@router.post('/login')
+@router.post('/login', response_model=schemas.Token)
 def login(userDetail: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     # **************************
 # to run this we need python-multipart package.
