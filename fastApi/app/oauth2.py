@@ -1,8 +1,11 @@
 from jose import jwt, JWTError
 from datetime import datetime, timedelta
 from app.schemas import TokenData, Token
+from app.database import get_db
+from app.models import User
 from fastapi import Depends, status, HTTPException
 from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl='login')
 
@@ -36,7 +39,20 @@ def verify_token(token: str, credentials_exception): #credentials_exception -> t
     return token_data
 
 # this is usefull as when we need to have extra security i.e., only a user who is logged in can create posts we can add this as dependency.
-def get_current_user(token: str = Depends(oauth2_scheme)):
+def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
     credentials_exception = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Could not validate credentials", headers={"WWW-Authenticate": "Bearer"})
 
-    return verify_token(token, credentials_exception)
+
+    # here we have id with ourselves, we can fetch the user from DB itself here only.
+    # That way, we can attach user to any path operation and then we can perform any necessary logic.
+    # If u want each of path operation to fetch the user themselves, they have id they can do themselves, if u want to automatically do here u can do that here also. 
+
+    token = verify_token(token, credentials_exception)
+
+    user = db.query(User).filter(User.id == token.id).first()
+
+    # this is for handling the case when token is valid but user has been deleted from DB, in that case, in every route we will have user as NONE.
+    if not User:
+        raise credentials_exception
+
+    return user

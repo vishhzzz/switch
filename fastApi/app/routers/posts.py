@@ -14,7 +14,7 @@ router = APIRouter(
 
 
 @router.get("/", response_model=List[PostResponse]) #will cause Error - because we r expecting 1 post and it is returing list of posts. After addind List it will work.
-def get_posts(db: Session = Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)):
+def get_posts(db: Session = Depends(get_db), current_user: models.User = Depends(oauth2.get_current_user)):
     '''
     Retrieving Posts.
     '''
@@ -28,7 +28,7 @@ def get_posts(db: Session = Depends(get_db), get_current_user: int = Depends(oau
     return posts
 
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model=PostResponse)
-def creating_post(posts: PostCreate, db: Session = Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)):
+def creating_post(posts: PostCreate, db: Session = Depends(get_db), current_user: models.User = Depends(oauth2.get_current_user)):
     # This line Depends(oauth2....) forces user to be logged in before creating post.
     '''
     Create Posts.
@@ -59,7 +59,7 @@ def creating_post(posts: PostCreate, db: Session = Depends(get_db), get_current_
     # # Python isko internally aise padhta hai 👇
     # models.Post(title='Hello', content='World', published=True)
 
-    print(get_current_user)
+    print(current_user.email)
 
     new_post = models.Post(**posts.dict()) #this will unpack and do the same.
     db.add(new_post) # add this entry to DB
@@ -69,7 +69,7 @@ def creating_post(posts: PostCreate, db: Session = Depends(get_db), get_current_
     return new_post
 
 @router.get("/{id}", response_model=PostResponse)
-def get_post(id:int, response:Response, db: Session = Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)): 
+def get_post(id:int, response:Response, db: Session = Depends(get_db), current_user: models.User = Depends(oauth2.get_current_user)): 
     '''
     Retrieving Individual Post
     '''
@@ -105,7 +105,7 @@ def get_post(id:int, response:Response, db: Session = Depends(get_db), get_curre
 
 
 @router.delete("/del_post/{id}", status_code = status.HTTP_204_NO_CONTENT)
-def delete_post(id:int, response:Response, db: Session = Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)):
+def delete_post(id:int, response:Response, db: Session = Depends(get_db), current_user: models.User = Depends(oauth2.get_current_user)):
     '''
     Deleting Individual Post
     '''
@@ -151,7 +151,7 @@ def delete_post(id:int, response:Response, db: Session = Depends(get_db), get_cu
 
 
 @router.put("/{id}", response_model=PostResponse)
-def update_post(id:int, post:PostCreate, db: Session=Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)):
+def update_post(id:int, post:PostCreate, db: Session=Depends(get_db), current_user: models.User = Depends(oauth2.get_current_user)):
     '''
     Updating Post
     '''
