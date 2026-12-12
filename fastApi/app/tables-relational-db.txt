@@ -1,0 +1,29 @@
+Right now our tables are independent of each other but usually what happens in this type of app is - a user is associated with lot of posts which he created and a post can be associated with lot of users.
+
+This is basically a relation between both tables.
+
+This shows how both tables are related to each other.
+How to show that in form of table - "relationship"
+
+USER                                             POST
+id      email       password                     id     title       content         published
+
+
+USER                                      POST
+id      email       password              id     user_id    title       content         published
+
+this user id is nothing but the user which is associated with this post.
+
+So, here user_id is a FOREIGN KEY.
+this shows how a table (column) is connected to another table.
+Code wise - we show 2 things:
+Table Users(id)
+1. We specify the table with which it should be connected to.
+2. What specific column it should use from that table.
+
+This is also an example of 1 to many.
+where 1 user can create multiple posts but a post can not be associated with multiple users.
+
+
+We had first seen how to add a column as foreign key, now we will see how to do this via SQL Alchemy.
+
