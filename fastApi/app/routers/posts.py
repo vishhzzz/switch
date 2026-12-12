@@ -29,6 +29,7 @@ def get_posts(db: Session = Depends(get_db)):
 
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model=PostResponse)
 def creating_post(posts: PostCreate, db: Session = Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)):
+    # This line Depends(oauth2....) forces user to be logged in before creating post.
     '''
     Create Posts.
     '''
@@ -57,6 +58,8 @@ def creating_post(posts: PostCreate, db: Session = Depends(get_db), get_current_
     
     # # Python isko internally aise padhta hai 👇
     # models.Post(title='Hello', content='World', published=True)
+
+    print(get_current_user)
 
     new_post = models.Post(**posts.dict()) #this will unpack and do the same.
     db.add(new_post) # add this entry to DB

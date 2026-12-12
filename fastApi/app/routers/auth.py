@@ -47,11 +47,11 @@ def login(userDetail: OAuth2PasswordRequestForm = Depends(), db: Session = Depen
     user = db.query(models.User).filter(models.User.email == userDetail.username).first()
     # verifying user
     if not user:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Invalid Credentials")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid Credentials")
 
     # verify password
     if not utils.verify_pass(userDetail.password, user.password):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid Credentials")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid Credentials")
 
     # convert to token
     access_token = oauth2.create_token(data={'user_id': user.id})
