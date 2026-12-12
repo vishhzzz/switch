@@ -1,0 +1,4 @@
+This is made to track what has been done in each commit.
+
+1. Right now any logged in user can delete any post which is created by other user.
+2. So we will integrate this only.

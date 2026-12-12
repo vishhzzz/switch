@@ -116,15 +116,19 @@ def delete_post(id:int, response:Response, db: Session = Depends(get_db), curren
     # RAW SQL
     # cur.execute("""DELETE FROM posts WHERE id = %s RETURNING *""", (id, ))
     # deleted_post = cur.fetchone()
-
-    post = db.query(models.Post).filter(models.Post.id == id)
+    post_query = db.query(models.Post).filter(models.Post.id == id)
+    post = post_query.first()
 
     # we need post query now and will perform certain operations later
     # right now, no query has been executed, it is .first or .one which will execute the query.
-    if post.first() is None: #will check the very 1st occurence of the received results.
+    if post is None: #will check the very 1st occurence of the received results.
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail=f"No post with id {id} found!!!")
 
-    post.delete(synchronize_session=False)
+    # if user is deleting someone else post, its prohibited.
+    if post.user_id != current_user.id:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, detail=f"User not allowed to delete this post")
+
+    post_query.delete(synchronize_session=False)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
@@ -168,6 +172,9 @@ def update_post(id:int, post:PostCreate, db: Session=Depends(get_db), current_us
 
     if not updated_post_first:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Post with id {id} not found.")
+
+    if updated_post_first.user_id != current_user.id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="User not authorised.")
 
     # pass items as dictionary
     # updated_post.update({'title': '6th post', 'content': 'This is my 6th post.'}, synchronize_session=False)
