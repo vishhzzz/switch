@@ -14,7 +14,7 @@ router = APIRouter(
 
 
 @router.get("/", response_model=List[PostResponse]) #will cause Error - because we r expecting 1 post and it is returing list of posts. After addind List it will work.
-def get_posts(db: Session = Depends(get_db)):
+def get_posts(db: Session = Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)):
     '''
     Retrieving Posts.
     '''
@@ -69,7 +69,7 @@ def creating_post(posts: PostCreate, db: Session = Depends(get_db), get_current_
     return new_post
 
 @router.get("/{id}", response_model=PostResponse)
-def get_post(id:int, response:Response, db: Session = Depends(get_db)): 
+def get_post(id:int, response:Response, db: Session = Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)): 
     '''
     Retrieving Individual Post
     '''
@@ -105,7 +105,7 @@ def get_post(id:int, response:Response, db: Session = Depends(get_db)):
 
 
 @router.delete("/del_post/{id}", status_code = status.HTTP_204_NO_CONTENT)
-def delete_post(id:int, response:Response, db: Session = Depends(get_db)):
+def delete_post(id:int, response:Response, db: Session = Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)):
     '''
     Deleting Individual Post
     '''
@@ -151,7 +151,7 @@ def delete_post(id:int, response:Response, db: Session = Depends(get_db)):
 
 
 @router.put("/{id}", response_model=PostResponse)
-def update_post(id:int, post:PostCreate, db: Session=Depends(get_db)):
+def update_post(id:int, post:PostCreate, db: Session=Depends(get_db), get_current_user: int = Depends(oauth2.get_current_user)):
     '''
     Updating Post
     '''
