@@ -1,0 +1,40 @@
+Environment:
+-> set of variables that allows u to switch the context of your requests.
+
+
+-> Kya hota h ki routes ya URL jo hote h wo local and prod pr diff hote h.
+-> ex: http://127.0.0.1:8000/  <--- local
+-> ex: https://my-api.com/ <--- prod
+
+-> ab dikkat ye h ki agr hme ise chalana h to hr jgh aur hr time change krna hoga lets say m ise prod pr daal rha hu to alg url and jb m ise local p chalaunga to alg URL.
+
+-> Environment ek key value variables ka set hota h. Har env (Dev/Prod) m keys same, values alag.
+variable        Dev environment             Prod environment
+URL             http://127.0.0.1:8000/      https://my-api.com/
+
+-> ab iska benefit ye h ki, postman ki hr req m ab m ye use krunga
+{{URL}}posts/  <- dev pr ye khud replace kr lega shi word s and same for prod.
+
+-> Postman m upar right corner k dropdown s environment select kro (Dev / Prod).
+   Jo select hoga, {{URL}} ki value ussi environment s aayegi.
+
+We can even automate token applying process.
+-- abhi hm kya krte h ki /login pr jate h, token mngwate h and then diff routes pr hm use apply krte h either 
+--> in Authorization tab, selecting bearer token as auth type and then pasting token
+--> or via in headers tab : Key = Authorization, Value = Bearer <token>
+
+to hm isme bhi environment variable bhi use kr skte h 
+--> /login request khol k
+--> scripts tab m 
+--> Post-response (purane Postman version m "Tests" tab) : pm.environment.set("JWT", pm.response.json().access_token);
+
+meaning : login ka response aaye to usme s access_token nikalo aur env k JWT variable m save kr do.
+
+--> Protected routes m auth tab 
+--> Bearer token -> token field - {{JWT}}
+
+-> token 30 min m expire hota h -> bs /login dobara hit kro, JWT variable khud update ho jayega.
+
+Initial value vs Current value:
+-> Initial value = share/export krne pr dusron ko milti h
+-> Current value = sirf mere system pr rehti h  -> token jaise secrets current value m hi rakho
