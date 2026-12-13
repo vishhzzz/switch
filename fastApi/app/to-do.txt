@@ -50,3 +50,26 @@ Yaad rakhna:
 
 Test:
 -> GET {{URL}}posts/ aur GET {{URL}}posts/<id> -> har post m "owner" object aana chahiye, bina password ke.
+
+
+-----------------------------------------------------------------
+Commit: Query Parameter
+-----------------------------------------------------------------
+
+- in URL, anything right of ? is a query parameter.
+- https://vishal.com/search?xxxxxxxxx
+- they r optional key - value pair that appears to the right of ?
+- they allow us to filter the result of the request.
+- for sending more than 1 query param we use &.
+- this will help in implementing pagination in frontend. Because in frontend, there r many pages lets say user click on page 2. and each page contains 20 posts then clicking on page 2 means skipping 20 posts.
+- space representation : %20
+
+-> we will implement - we are allowing user to specify how many posts they wanna retrieve.
+IMPLEMENTATION
+1. We will simply add it into the path function.
+2. then will accordingly handle it inside function.
+3. in Postman, we will pass that arg via writing it after ?
+
+-> we will also add skip functionality, right now postman gives any post, so if user want to skip some posts then it should be able to do so.
+
+-> Search

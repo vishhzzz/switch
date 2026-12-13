@@ -1,7 +1,7 @@
 from app.schemas import PostCreate, PostResponse
 from sqlalchemy.orm import Session
 from fastapi import Response, status, HTTPException, Depends, APIRouter
-from typing import List
+from typing import List, Optional
 from app.database import get_db
 from app import models, oauth2
 
@@ -14,7 +14,7 @@ router = APIRouter(
 
 
 @router.get("/", response_model=List[PostResponse]) #will cause Error - because we r expecting 1 post and it is returing list of posts. After addind List it will work.
-def get_posts(db: Session = Depends(get_db), current_user: models.User = Depends(oauth2.get_current_user)):
+def get_posts(db: Session = Depends(get_db), current_user: models.User = Depends(oauth2.get_current_user), limit: int = 10, skip: int = 0, search: Optional[str] = ""):
     '''
     Retrieving Posts.
     '''
@@ -24,7 +24,9 @@ def get_posts(db: Session = Depends(get_db), current_user: models.User = Depends
     # posts = cur.fetchall()
     
     # ORM
-    posts = db.query(models.Post).all()
+    # now it will limit the result and shows all those results.
+    # offset will skip 
+    posts = db.query(models.Post).filter(models.Post.title.contains(search)).limit(limit).offset(skip).all()
     return posts
 
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model=PostResponse)
