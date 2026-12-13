@@ -73,3 +73,12 @@ IMPLEMENTATION
 -> we will also add skip functionality, right now postman gives any post, so if user want to skip some posts then it should be able to do so.
 
 -> Search
+
+---------------------------------------------------------------
+CODE CLEANUP
+---------------------------------------------------------------
+
+We will be cleaning up the code,
+moving pycopg code to db.
+Even we can simply delete that chunk becauze we r now using sqlalchemy.
+

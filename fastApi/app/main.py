@@ -1,11 +1,7 @@
 # DB Integration
 
-from fastapi import FastAPI, Response, status, HTTPException, Depends
-from fastapi.params import Body #take out content from body.
-from random import randrange
-import psycopg
-import time
-from app.database import engine, SessionLocal, get_db
+from fastapi import FastAPI, Depends
+from app.database import engine, get_db
 from app import models
 from sqlalchemy.orm import Session
 from app.routers import posts, users, auth
@@ -35,32 +31,11 @@ app = FastAPI()
 
 # have moved Pydantic/Schema model to a seperate file.
 
-# we will do DB operations here and it is very likely that these operations may fail.
-# Thus, using try catch for safer side.
-while True:
-    try:
-        # connecting to DB via connect
-        # right now, this is very bad practise for keeping things like this, we will use environment variable to store sensitive data perfectly.
-        conn = psycopg.connect(host="localhost",
-            dbname="fastapi",
-            user='postgres',
-            password='vishal',
-        )
-
-        # opening cursor to perform DB operations
-        cur = conn.cursor()
-        print("connecting to DB succeeded !!!")
-        break
-
-    except Exception as error:
-        print(f"Connecting to DB failed, error: {error}")
-
-        # before retrying, we would like to wait for few seconds.
-        time.sleep(2) #will sleep for 2 seconds.
+# moving pycopg code to db, we can even delete that as it is useless now as we r using SQLAlchemy.
 
 
 # acting DB
-my_posts = [{'title': "title1", 'content': "content1", 'id': 1}, {'title': "title2", 'content': "content2", 'id': 2}]
+# my_posts = [{'title': "title1", 'content': "content1", 'id': 1}, {'title': "title2", 'content': "content2", 'id': 2}]
 
 app.include_router(posts.router)
 app.include_router(users.router)
