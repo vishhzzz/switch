@@ -82,3 +82,22 @@ We will be cleaning up the code,
 moving pycopg code to db.
 Even we can simply delete that chunk becauze we r now using sqlalchemy.
 
+
+---------------------------------------------------------------
+Hiding Secrets - Environment Variables
+---------------------------------------------------------------
+-> variable which u can configure on a computer, all OS support that.
+-> When we configure env variable on a computer, any application runing on that machine can access it.
+-> This is done basically to hide secrets, passwords, etc.
+
+-> on Mac, simply write: export MY_DB_URL = "localhost:5432" -> and bs itna hi.
+-> we can check via printenv.
+
+-> Also we r not going to manually set env variables ourselves as it is a hectic process and irritating.
+-> We will be using Environment File (i.g.)
+
+-> Whenever we get/read environment variable, it always come as STRING.
+-> Pydantic helps us in validation of env variables too.
+
+-> in production we actually set it to machine but in devlopement environment, we can simply set it in or via file (.env).
+

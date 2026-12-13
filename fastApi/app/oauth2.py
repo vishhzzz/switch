@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from app.schemas import TokenData, Token
 from app.database import get_db
 from app.models import User
+from app.config import settings
 from fastapi import Depends, status, HTTPException
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
@@ -13,9 +14,9 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl='login')
 # Algorithm
 # Expiration Time
 
-SECRET_KEY = "0dcdfhbdfbiufbak7482busdbfaiubyeb2974budbfywe829"
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30 #minutes
+SECRET_KEY = settings.secret_key
+ALGORITHM = settings.algorithm
+ACCESS_TOKEN_EXPIRE_MINUTES = settings.access_token_expire_minutes #minutes
 
 def create_token(data: dict):
     to_encode = data.copy()

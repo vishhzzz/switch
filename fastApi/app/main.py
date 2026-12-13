@@ -5,6 +5,7 @@ from app.database import engine, get_db
 from app import models
 from sqlalchemy.orm import Session
 from app.routers import posts, users, auth
+from app.config import settings
 
 # NOTE: if i do something like this -- import app.database.engine
 # then it creates a variable called app in my file which points to the package
@@ -41,6 +42,7 @@ app.include_router(posts.router)
 app.include_router(users.router)
 app.include_router(auth.router)
 
+print(settings.database_username)
 
 @app.get("/")
 async def root():
