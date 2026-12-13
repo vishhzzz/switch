@@ -2,3 +2,51 @@ This is made to track what has been done in each commit.
 
 1. Right now any logged in user can delete any post which is created by other user.
 2. So we will integrate this only.
+
+
+-----------------------------------------------------------------
+Commit: SQLAlchemy relationship - post ke saath owner (user) ki details
+-----------------------------------------------------------------
+
+Problem:
+-> abhi GET /posts ke response m sirf user_id: 7 aata h, isse kuch pta ni chalta ki post kisne kiya.
+-> frontend ko "Posted by vishal@gmail.com" dikhana h to use alag s GET /users/7 call krna pdega (20 posts = 20 extra calls).
+-> real apps m post ke saath hi owner ki details aati h.
+
+Kya krna h:
+1. models.py -> Post model m relationship add krna
+       from sqlalchemy.orm import relationship
+       owner = relationship("User")      # "User" = model class ka naam, table ka naam ("users") ni
+2. schemas.py -> PostResponse m owner add krna
+       owner: UserResponse
+   -> UserResponse ko PostResponse se UPAR move krna (warna NameError).
+   -> UserResponse hi use krna, UserCreate ni (usme password h, wo response m kbhi ni jana chahiye).
+3. posts.py (routes) m kuch ni badalna.
+
+ForeignKey vs relationship:
+-> ForeignKey = DB m asli constraint, user_id hmesha kisi asli user ki id honi chahiye. Ek NUMBER jodta h.
+-> relationship = sirf Python/SQLAlchemy m, koi column ni banta. Us number s POORA User object bna deta h.
+       post.user_id      -> 7
+       post.owner        -> <User id=7>
+       post.owner.email  -> "vishal@gmail.com"
+
+Andar kya hota h (LAZY LOADING):
+-> jb post.owner access hota h, SQLAlchemy khud extra query chala deta h:
+       SELECT * FROM users WHERE users.id = 7;
+-> data tbhi laaya jata h jb maanga jaye.
+
+Flow:
+GET /posts/4
+  -> db.query(Post)...first()          -> SELECT * FROM posts WHERE id=4 (user_id=7)
+  -> return post -> response_model=PostResponse
+  -> schema m owner h -> post.owner access -> SELECT * FROM users WHERE id=7
+  -> UserResponse s filter (email, id, created_at; password ni)
+  -> JSON with nested "owner": { email, id, created_at }
+
+Yaad rakhna:
+-> DB m koi change ni hota, table drop / migration ki zarurat ni.
+-> Model m add = data available. Schema m add = response m jayega. Dono krne pdte h.
+-> N+1 problem: 100 posts ki list = 1 + 100 queries (har owner ki alag). Bade apps m joinedload / JOIN s ek query m aata h. (course m aage JOINs aayenge)
+
+Test:
+-> GET {{URL}}posts/ aur GET {{URL}}posts/<id> -> har post m "owner" object aana chahiye, bina password ke.

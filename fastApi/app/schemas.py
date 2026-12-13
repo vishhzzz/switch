@@ -21,6 +21,15 @@ from typing import Optional
 
 # hm ise aise isiliey bdl rhe h kyunki ab hm response ko bhi structure and systematic bnaenge isliey hm uska ek seperate model bnaenge and wo base s milta jhulta hoga.
 
+# ise upr kia h taki postResponse m koi dikkat na ho.
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+
+class UserResponse(BaseModel):
+    email: EmailStr
+    id: int
+    created_at: datetime
 
 
 class PostBase(BaseModel):
@@ -42,6 +51,9 @@ class PostResponse(PostBase):
     created_at: datetime
     user_id: int
 
+    # defining User info
+    user: UserResponse #agr maine ise abhi chalaya to namerror aaega because UserResponse nitche defined h, to m ab use upr move kr rha hu.
+
     # after defining a response schema, we can simply add one param inside route called response model.
 
 
@@ -51,15 +63,6 @@ class PostResponse(PostBase):
     # here because Fastapi jb response model s response validate krta h to khud s from_attributes=True lga deta h 
     # iska kaam kya h ?
     # simply tell Pydantic Model to read the data even if its not a dict., but an ORM model
-
-class UserCreate(BaseModel):
-    email: EmailStr
-    password: str
-
-class UserResponse(BaseModel):
-    email: EmailStr
-    id: int
-    created_at: datetime
 
 
 # Authentication
