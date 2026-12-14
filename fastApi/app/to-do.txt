@@ -142,3 +142,12 @@ Vote Route
     vote_dir: 0
 }
 - Vote direction of 1 means we want to add a vote, a direction of 0 means we want to delete a vote.
+
+-----------------------------------------------------
+User trying to vote on a post which does not exist
+-----------------------------------------------------
+- Right now we have a minor bug: There is no check that the user who is trying to vote on a post actually exists or not. (i am talking about post)
+
+- Bug: no check that the post the user is voting on actually exists.
+  Without it, voting on a non-existing post_id -> ForeignKey violation (IntegrityError) -> 500 error.
+- Fix: query the post first, if not found -> 404 Not Found.
