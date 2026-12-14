@@ -3,7 +3,9 @@ from pydantic import BaseModel, EmailStr
 
 from datetime import datetime
 
-from typing import Optional
+from typing import Optional, Literal
+
+# from pydantic.types import conint
 
 # API schema - class
 # class Post(BaseModel):
@@ -76,3 +78,11 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     id: Optional[int] = None
+
+
+class Votes(BaseModel):
+    post_id: int
+    # In python, position after : is for type hint. Thus waha type hint hona chahiye jaise int, str, but conint(le=1) ek expression/function call h
+    # vote_dir: conint(le=1) #although it will also include negative numbers.
+    # another way
+    vote_dir: Literal[0, 1] # iska mtlb sirf 0 aur 1 allowed h

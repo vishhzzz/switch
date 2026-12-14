@@ -101,3 +101,44 @@ Hiding Secrets - Environment Variables
 
 -> in production we actually set it to machine but in devlopement environment, we can simply set it in or via file (.env).
 
+---------------------------------------------------------------
+Voting System
+---------------------------------------------------------------
+- Every Social Media app has some sort of vote system - likes, upvotes.
+Requirements
+-> User should be able to like a Post.
+-> Should only be able to like a Post once.
+-> Retrieving posts should also fetch the total no. of likes.
+
+-> It does makes sense to store votes into a table.
+-> I think it must have atleast 2 columns specifying user and post.
+-> And every row must be unique in order to maintain that one user can like a post once only, not more than that.
+
+Vote Model
+-> Column referencing post id
+-> Column referencing id of user who liked the post.
+-> every user id and post id must be unique.
+Post ID         User ID
+12              4
+28              9
+55              2
+12              9
+18              4
+55              2    <- not allowed duplicacy.
+
+- There can be multiple ways to do so, but we will stick to simplest way. And also learn about COMPOSITE KEYS
+
+COMPOSITE KEYS
+-> Primary Key that spans to multiple columns.
+-> Since Primay Key is unique, this itself will satisfy the Unique property.
+-> it does not care about duplicate in one column, it just care that same combination must not be applied elsewhere.
+
+Vote Route
+- Path will be at "/vote"
+- The user id will be extracted from the JWT token.
+- The body will contain the id of the post the user is voting on as well as the direction of vote.
+{
+    post_id: 1234
+    vote_dir: 0
+}
+- Vote direction of 1 means we want to add a vote, a direction of 0 means we want to delete a vote.
