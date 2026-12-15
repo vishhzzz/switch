@@ -66,6 +66,11 @@ class PostResponse(PostBase):
     # iska kaam kya h ?
     # simply tell Pydantic Model to read the data even if its not a dict., but an ORM model
 
+# for vote
+class PostOut(BaseModel):
+    Post: PostResponse
+    votes: int
+
 
 # Authentication
 class authLogin(BaseModel):

@@ -151,3 +151,26 @@ User trying to vote on a post which does not exist
 - Bug: no check that the post the user is voting on actually exists.
   Without it, voting on a non-existing post_id -> ForeignKey violation (IntegrityError) -> 500 error.
 - Fix: query the post first, if not found -> 404 Not Found.
+
+-----------------------------------------------------
+Join 
+-----------------------------------------------------
+- we use JOIN, when we want to take info from 2 tables at once at exact same time.
+
+-> right now in POSTS table, we have user_id but frontend does not know anything about it. It would have been great if we get all user related info instead of just user_id.
+
+-> We have various kinds of JOINS:
+---> LEFT JOIN : SELECT * FROM posts LEFT JOIN users ON posts.user_id = users.id
+        -> left table (FROM wali) ki SAARI rows + right se match mile to data, warna NULL.
+---> RIGHT JOIN
+        -> LEFT ka ulta: right table (JOIN wali) ki SAARI rows + left se match mile to data, warna NULL.
+---> INNER JOIN
+        -> sirf wo rows jo DONO tables m match hoti h (default JOIN yhi h).
+---> FULL OUTER JOIN
+        -> DONO tables ki saari rows, jaha match ni mila waha NULL.
+
+-> SQL Raw Query in PGadmin, bydefault : LEFT JOIN -> LEFT OUTER JOIN 
+-> but in SQLAlchemy, its LEFT inner join, so we need to pass outer
+-> basically it is like this, in sqlalchemy we write .join() that is simply a inner join and to specify other we need to write isOuter = True. So it becomes Left Join.
+-> In SQLAlchemy, we only have option of Left Join.
+

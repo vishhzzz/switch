@@ -1,4 +1,5 @@
-from app.schemas import PostCreate, PostResponse
+from app.schemas import PostCreate, PostResponse, PostOut
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from fastapi import Response, status, HTTPException, Depends, APIRouter
 from typing import List, Optional
@@ -13,7 +14,7 @@ router = APIRouter(
 
 
 
-@router.get("/", response_model=List[PostResponse]) #will cause Error - because we r expecting 1 post and it is returing list of posts. After addind List it will work.
+@router.get("/", response_model=List[PostOut]) #will cause Error - because we r expecting 1 post and it is returing list of posts. After addind List it will work.
 def get_posts(db: Session = Depends(get_db), current_user: models.User = Depends(oauth2.get_current_user), limit: int = 10, skip: int = 0, search: Optional[str] = ""):
     '''
     Retrieving Posts.
@@ -22,11 +23,18 @@ def get_posts(db: Session = Depends(get_db), current_user: models.User = Depends
     # cur.execute("""SELECT * FROM posts""") #execute returns the cursor itself, so no need to store it in posts.
     # #print(posts) #this will not print what we want, we need to use dedicated functions which shows the rows.
     # posts = cur.fetchall()
+
+
+    # RAW SQL cmd -> for counting votes.
+    # COUNT(*) would have given us 1 in case of NULL values 
+    # posts = db.execute('select posts.*, COUNT(votes.post_id) as votes from posts LEFT JOIN votes ON posts.id=votes.post_id group by posts_id')
+
+    posts = db.query(models.Post, func.count(models.Votes.post_id).label("votes")).join(models.Votes, models.Votes.post_id == models.Post.id, isouter=True).group_by(models.Post.id).filter(models.Post.title.contains(search)).limit(limit).offset(skip).all()
     
     # ORM
     # now it will limit the result and shows all those results.
     # offset will skip 
-    posts = db.query(models.Post).filter(models.Post.title.contains(search)).limit(limit).offset(skip).all()
+    # posts = db.query(models.Post).filter(models.Post.title.contains(search)).limit(limit).offset(skip).all()
     return posts
 
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model=PostResponse)
@@ -73,7 +81,7 @@ def creating_post(posts: PostCreate, db: Session = Depends(get_db), current_user
 
     return new_post
 
-@router.get("/{id}", response_model=PostResponse)
+@router.get("/{id}", response_model=PostOut)
 def get_post(id:int, response:Response, db: Session = Depends(get_db), current_user: models.User = Depends(oauth2.get_current_user)): 
     '''
     Retrieving Individual Post
@@ -90,7 +98,7 @@ def get_post(id:int, response:Response, db: Session = Depends(get_db), current_u
     # post = cur.fetchone()
     
     # ORM
-    post = db.query(models.Post).filter(models.Post.id == id).first() #filter is same as WHERE
+    # post = db.query(models.Post).filter(models.Post.id == id).first() #filter is same as WHERE
     # we can either do one or first.
     # one -> returns the row if found and if its not found then raises the exception - NoResultFound
     # if multiple found --> raises MultipleResultsFound
@@ -99,6 +107,8 @@ def get_post(id:int, response:Response, db: Session = Depends(get_db), current_u
     # There is also one more option here: we can use one_or_none()
     # one_or_none -> returns the row if found and if not found then returns NONE.
     # if multiple found --> raises MultipleResultsFound
+
+    post = db.query(models.Post, func.count(models.Votes.post_id).label("votes")).join(models.Votes, models.Votes.post_id == models.Post.id, isouter=True).group_by(models.Post.id).filter(models.Post.id==id).first()
 
 
     if not post:
