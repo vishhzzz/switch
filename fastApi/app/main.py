@@ -11,7 +11,10 @@ from app.config import settings
 # then it creates a variable called app in my file which points to the package
 # Later app = FastAPI() overwrites it.
 
-models.Base.metadata.create_all(bind=engine) # Create every table defined in my models in the DB, if it doesn't already exists.
+# commenting this ---> ab ye kaam alembic s krwana h
+# agr ye rhega to alembic k bina yhi start kr dega/create kr dega tables.
+
+# models.Base.metadata.create_all(bind=engine) # Create every table defined in my models in the DB, if it doesn't already exists.
 # models ---> models.py file
 # .Base  ---> the Base class from database.py, which models.py imported.
 # .metadata ---> registry inside Base that records every class inheriting from it.

@@ -172,5 +172,53 @@ Join
 -> SQL Raw Query in PGadmin, bydefault : LEFT JOIN -> LEFT OUTER JOIN 
 -> but in SQLAlchemy, its LEFT inner join, so we need to pass outer
 -> basically it is like this, in sqlalchemy we write .join() that is simply a inner join and to specify other we need to write isOuter = True. So it becomes Left Join.
--> In SQLAlchemy, we only have option of Left Join.
+-> SQLAlchemy m: .join() = INNER, isouter=True = LEFT, full=True = FULL OUTER. RIGHT JOIN ka option ni h.
+---------------------------------------------------------------
+Alembic 
+---------------------------------------------------------------
+This is a db migration tool.
+Right now what happens in sqlalchemy that :
 
+-> create_all() sirf nayi table bnata h. Jo table pehle s h usme naya column / change add ni krta.
+-> Isliye table drop krke server restart krna pdta tha (aur saara data chala jata tha).
+
+-> it allows us to create INCREMENTAL  changes to DB and actually track it.
+
+DATABASE MIGRATIONS
+-> Devs can track changes to code and rollback code easily with GIT. Why cant we do the same for DB models/tables.
+-> DB migration allows us to incrementally track changes to DB schema and rollback changes to any point in time.
+-> Alembic is 1 such tool.
+-> It can also pull DB models from SQLAlchemy and generate the proper tables.
+-> Inside alembic directory, we have env.py <--- main file here, we have to add certain things in order to make it work.
+-> As Alembic works with SQLAlchemy and its models so we need to make sure that it has access to base.
+-> In alembic.ini, we replace the sqlalchemy url with the one set in env.py, when program runs, first alembic.ini is seen and then env.py so whatever value we have there is final.
+-> Also it has one advantage: env.py m URL settings s bnta h, jo .env (gitignored) k variables s aata h, to sensitive data safe rehta h. alembic.ini commit hoti h, isliye waha password ni likhte.
+
+-> Now why not use from app.database import Base
+                        app.models import Base
+
+-> When we write any such import then whole file runs. For eg:
+from app.models import Base
+it will go to models.py and execute line wise.
+from there it goes to database.py file and start executing it line wise.
+After finishing database.py, it again resumes executing models.py.
+
+so when we write from app.database import Base, it has nothing no table info.
+but when we write app.models then it has all the tables info in its metadata.
+
+-> Normally when fastapi runs, it adds Base from models only, so waha pr ye dikkat ni aati but
+
+-> Jb hm alembic command chalate h (jaise alembic revision --autogenerate), wo sirf env.py chalata h, main.py ni which calls models.py for base.
+
+So yaha pr ye dikkat aati h ki iske Base k metadata m kuch tha hi ni. Ab Alembic compare krta h ki tables to h ni but db m tables h to wo db wale tables ko hta dega.
+
+-> We will proceed as we would have proceeded if we knew about alembic from start.
+
+-> revision : it is what really tracks all of changes that we make on step by step basis.
+
+NOTE: in alembic, its all manual, we have to write logic for upgrade and downgrade ourselves.
+
+-> Latest revision is always refered to as HEADS.
+
+for downgrading we can do something like this:
+-> alembic downgrade -1 : 1 step down 
