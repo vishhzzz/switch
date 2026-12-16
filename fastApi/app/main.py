@@ -1,6 +1,7 @@
 # DB Integration
 
 from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from app.database import engine, get_db
 from app import models
 from sqlalchemy.orm import Session
@@ -32,6 +33,15 @@ from app.config import settings
 # As it is a path param embedded in path operations, we can repeat that process for every single one of our path operations.
 
 app = FastAPI()
+# origins = [*] -> every single domain. good for public apis.
+origins = ["https://www.google.com"]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # have moved Pydantic/Schema model to a seperate file.
 
