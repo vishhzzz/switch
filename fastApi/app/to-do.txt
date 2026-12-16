@@ -240,3 +240,9 @@ fetch('http://localhost:8000/').then(res => res.join()).then(console.log)
 CORS - Cross Origin Resource Sharing
 -> allows u to make requests from a Web Browser on 1 domain to a server on a diff. domain.
 -> By default our API will only allow web browsers runing on the same domain as our server to make requests to it.
+
+---------------------------------------------------
+GIT
+---------------------------------------------------
+to make Requirements file: pip freeze > requirements.txt
+to install all the dependencies: pip install -r requirements.txt
