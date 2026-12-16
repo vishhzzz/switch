@@ -222,3 +222,10 @@ NOTE: in alembic, its all manual, we have to write logic for upgrade and downgra
 
 for downgrading we can do something like this:
 -> alembic downgrade -1 : 1 step down 
+
+4th revision would be about implementing relationship btw posts and users table - Foreign Key.
+
+Alembic also provide auto-generate feature. (alembic revision --autogenerate)
+
+
+
